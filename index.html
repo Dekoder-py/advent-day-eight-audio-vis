@@ -9,8 +9,13 @@
 </head>
 
 <body>
+  <h1>Audio Visualiser Experience</h1>
   <input type="file" id="file" accept="audio/*" />
-  <audio id="audio" controls></audio>
+  <audio id="audio"></audio>
+  <div id="player"> 
+    <button id="play">▶︎</button>
+    <input type="range" id="seeker" min="0" value="0" step="0.1">
+  </div>
   <canvas id="canvas" width="800" height="300"></canvas>
 
   <script src="script.js"></script>

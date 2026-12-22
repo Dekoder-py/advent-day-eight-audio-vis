@@ -1,5 +1,7 @@
 const file = document.getElementById("file");
 const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const seeker = document.getElementById("seeker");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
@@ -7,7 +9,18 @@ file.onchange = () => {
   if (!file.files.length) return;
 
   audio.src = URL.createObjectURL(file.files[0]);
+  audio.onloadedmetadata = () => (seeker.max = audio.duration);
 };
+
+playBtn.onclick = () => (audio.paused ? audio.play() : audio.pause());
+
+audio.addEventListener("play", () => {
+  playBtn.textContent = "⏸︎"; 
+});
+
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "▶︎";
+});
 
 let audioCtx, analyzer, data;
 
@@ -33,7 +46,14 @@ audio.onplay = () => {
   audioCtx.resume();
 };
 
-ctx.fillStyle = "#cba6f7";
+audio.ontimeupdate = () => {
+  seeker.value = audio.currentTime;
+};
+
+seeker.oninput = () => {
+  audio.currentTime = seeker.value;
+};
+
 
 function draw() {
   analyzer.getByteFrequencyData(data);
@@ -44,6 +64,8 @@ function draw() {
 
   for (let i = 0; i < data.length; i++) {
     const height = data[i];
+
+    ctx.fillStyle = `hsl(${Math.random() * 360}, 90%, 80%)`;
 
     x = Math.round(i * barWidth);
     ctx.fillRect(x, canvas.height - height, Math.round((i+1) * barWidth) - x, height);

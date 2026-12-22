@@ -1,10 +1,56 @@
+@import url("assets/Allo/allo.css");
+
 body {
   color: #cdd6f4;
   background: #1e1e2e;
+  font-family: "Allo Variable", sans-serif;
+}
+
+h1 {
+  color: #b4befe;
+}
+
+input {
+  font-size: 30px;
+}
+
+input::file-selector-button {
+  background-color: #cba6f7;
+  color: #cdd6f4;
+  border-radius: 12px;
+  border: 2px solid #313244;
 }
 
 canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+}
+
+#player {
+  margin-top: 10px;
   background: #585b70;
-  width: 80vw;
-  height: 80vh;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 30vw;
+  border-radius: 12px;
+}
+
+#player #play {
+  background: inherit;
+  color: #cdd6f4;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#player #seeker {
+  flex: 1;
+  accent-color: #cba6f7;
 }
