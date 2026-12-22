@@ -22,7 +22,8 @@ audio.onplay = () => {
     source.connect(analyzer);
     analyzer.connect(audioCtx.destination);
 
-    analyzer.fftSize = 128;
+    analyzer.fftSize = 256;
+    analyzer.smoothingTimeConstant = 0.8;
 
     data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -31,6 +32,8 @@ audio.onplay = () => {
 
   audioCtx.resume();
 };
+
+ctx.fillStyle = "#cba6f7";
 
 function draw() {
   analyzer.getByteFrequencyData(data);
@@ -42,7 +45,8 @@ function draw() {
   for (let i = 0; i < data.length; i++) {
     const height = data[i];
 
-    ctx.fillRect(i * barWidth, canvas.height - height, barWidth - 1, height);
+    x = Math.round(i * barWidth);
+    ctx.fillRect(x, canvas.height - height, Math.round((i+1) * barWidth) - x, height);
   }
   requestAnimationFrame(draw);
 }
