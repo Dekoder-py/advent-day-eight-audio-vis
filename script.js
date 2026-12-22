@@ -1,4 +1,5 @@
 const file = document.getElementById("file");
+const fileLabel = document.getElementById("fileLabel");
 const audio = document.getElementById("audio");
 const playBtn = document.getElementById("play");
 const seeker = document.getElementById("seeker");
@@ -10,6 +11,8 @@ file.onchange = () => {
 
   audio.src = URL.createObjectURL(file.files[0]);
   audio.onloadedmetadata = () => (seeker.max = audio.duration);
+
+  fileLabel.textContent = `Now playing: ${file.files[0].name.replace(/\.[^.]+$/, "")}`;
 };
 
 playBtn.onclick = () => (audio.paused ? audio.play() : audio.pause());

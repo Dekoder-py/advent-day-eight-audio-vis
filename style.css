@@ -14,11 +14,15 @@ input {
   font-size: 30px;
 }
 
-input::file-selector-button {
-  background-color: #cba6f7;
-  color: #cdd6f4;
-  border-radius: 12px;
+#fileLabel {
+  display: inline-block;
+  background: #cba6f7;
+  color: #1e1e2e;
   border: 2px solid #313244;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 30px;
+  cursor: pointer;
 }
 
 canvas {
@@ -29,8 +33,13 @@ canvas {
   height: 100vh;
 }
 
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 #player {
-  margin-top: 10px;
   background: #585b70;
   display: flex;
   align-items: center;
@@ -53,4 +62,10 @@ canvas {
 #player #seeker {
   flex: 1;
   accent-color: #cba6f7;
+}
+
+#fileLabel,
+#player {
+  height: 56px;
+  box-sizing: border-box;
 }
